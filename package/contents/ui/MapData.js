@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 .pragma library
 
+// Fixed moves of label points, in projected map units [x, y]; a negative y is north.
+// The centroid labels of Хмельницька and Тернопільська overlap (#8).
+const LABEL_OFFSETS = {"хмельницька": [0, -0.3]};
+
 function project(point) {
     const lon = point[0], lat = point[1];
     if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) >= 85)
@@ -50,6 +54,8 @@ function prepareGeometry(collection) {
             });
         });
         if (!labelPoint) throw new Error("Degenerate map geometry");
+        if (Object.prototype.hasOwnProperty.call(LABEL_OFFSETS, props.key))
+            labelPoint = [labelPoint[0] + LABEL_OFFSETS[props.key][0], labelPoint[1] + LABEL_OFFSETS[props.key][1]];
         const label = (props.region || props.name || props.rayon || props.key)
             .replace(" область", "").replace("Автономна Республіка Крим", "Крим");
         regions.push({key: props.key, label: label, polygons: polygons, center: labelPoint});
