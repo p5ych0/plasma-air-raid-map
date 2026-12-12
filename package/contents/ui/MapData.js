@@ -2,8 +2,10 @@
 .pragma library
 
 // Fixed moves of label points, in projected map units [x, y]; a negative y is north.
-// The centroid labels of Хмельницька and Тернопільська overlap (#8).
-const LABEL_OFFSETS = {"хмельницька": [0, -0.3]};
+// The centroid labels of Хмельницька and Тернопільська overlap (#8), and so do the
+// labels of Волинська and Рівненська at 1280x720 and 1366x768 (#18). The centroid of
+// the crescent of Одеська is outside the oblast (#18).
+const LABEL_OFFSETS = {"хмельницька": [0, -0.3], "волинська": [0, -0.1], "одеська": [0.4, -0.4]};
 
 function project(point) {
     const lon = point[0], lat = point[1];
