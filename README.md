@@ -9,6 +9,13 @@ that idea for Linux and KDE Plasma. Credit for the original wallpaper idea
 belongs to FullyRealist. This implementation draws a native map using NEPTUN's
 public alert, threat, and boundary data.
 
+**Other desktops:**
+
+- GNOME: use [gnome-air-raid-map](https://github.com/p5ych0/gnome-air-raid-map).
+  It ports the map, the data rules, and the threat symbols of this project.
+- Hyprland, Sway, and niri: use [wayland-air-raid-map](https://github.com/p5ych0/wayland-air-raid-map).
+  It uses the map code of the GNOME version.
+
 ![Air Raid Map running on KDE Plasma, with regional alert colors, small threat icons, and text below the top panel](docs/images/kde-plasma-air-raid-map.png)
 
 ## Requirements
