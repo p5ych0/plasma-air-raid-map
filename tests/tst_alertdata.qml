@@ -66,4 +66,27 @@ TestCase {
         compare(model.bounds[2], 33);
         verify(model.bounds[3] > model.bounds[1]);
     }
+
+    // Each region gets the same square, so its centroid is the same for each key. Only the
+    // three keys of LABEL_OFFSETS move (#8, #18); every other oblast key keeps the centroid.
+    function test_labelOffsetsMoveOnlyThreeLabels() {
+        const moved = {"хмельницька": [0, -0.3], "волинська": [0, -0.1], "одеська": [0.4, -0.4]};
+        const others = ["автономна республіка крим", "вінницька", "дніпропетровська", "донецька",
+            "житомирська", "закарпатська", "запорізька", "івано-франківська", "кіровоградська",
+            "луганська", "львівська", "миколаївська", "полтавська", "рівненська", "сумська",
+            "тернопільська", "харківська", "черкаська", "чернівецька", "чернігівська", "херсонська",
+            "київська", "севастополь", "м. київ", "test"];
+        const keys = Object.keys(moved).concat(others);
+        const model = Data.prepareGeometry({type: "FeatureCollection", features: keys.map(function(key) {
+            return {properties: {key: key}, geometry: {type: "Polygon",
+                coordinates: [[[29, 49], [31, 49], [31, 51], [29, 49]]]}};
+        })});
+        const centroid = model.regions[keys.indexOf("test")].center;
+        for (let i = 0; i < keys.length; ++i) {
+            const center = model.regions[i].center;
+            const delta = moved[keys[i]] || [0, 0];
+            fuzzyCompare(center[0] - centroid[0], delta[0], 1e-9, keys[i] + " x");
+            fuzzyCompare(center[1] - centroid[1], delta[1], 1e-9, keys[i] + " y");
+        }
+    }
 }
