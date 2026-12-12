@@ -1,6 +1,7 @@
 // The oblast labels must not overlap (p5ych0/gnome-air-raid-map#8 and #18).
 import QtQuick
 import QtTest
+import "../package/contents/ui"
 import "../package/contents/ui/MapData.js" as Data
 
 Item {
@@ -9,6 +10,7 @@ Item {
 
     Canvas { id: canvas; anchors.fill: parent }
     TextMetrics { id: metrics; font.family: "sans-serif"; font.weight: 600 }
+    AlertMap { id: map; width: 10; height: 10; source: AlertSource { autoRefresh: false } }
 
     TestCase {
         name: "LabelBoxes"
@@ -58,7 +60,8 @@ Item {
         }
 
         // The ink box of each label as AlertMap.qml draws it: the same font, the label
-        // centered on its point, and half of the 3 px outline. The labels have one font,
+        // centered on its point, and half of the 3 px outline. Half the line width is the
+        // reach of the outline only with round joins (test_labelOutlineHasRoundJoins). The labels have one font,
         // so the vertical offset of the baseline from the point is the same for each
         // label, and the boxes leave it out.
         function labelBoxes(list, width, height) {
@@ -87,6 +90,10 @@ Item {
                 return {label: region.label, x0: left + ink.x - 1.5, x1: left + ink.x + ink.width + 1.5,
                         y0: y + ink.y - 1.5, y1: y + ink.y + ink.height + 1.5};
             });
+        }
+
+        function test_labelOutlineHasRoundJoins() {
+            compare(map.labelOutlineJoin, "round");
         }
 
         function test_labelsDoNotOverlap_data() {

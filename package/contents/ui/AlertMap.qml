@@ -11,6 +11,10 @@ Item {
     readonly property int threatsUpdateCount: root.source.threatsUpdateCount
     readonly property bool threatsStale: root.source.threatsStale
     property AlertSource source: AlertSource {}
+    // The joins of the label outline. A round join reaches half the line width from the
+    // glyph; a miter join reaches further at sharp corners. tests/tst_labelboxes.qml
+    // measures the label boxes with half the line width.
+    readonly property string labelOutlineJoin: "round"
     property rect availableRect: Qt.rect(0, 0, width, height)
     readonly property rect usableRect: availableRect.width > 0 && availableRect.height > 0
                                        ? availableRect : Qt.rect(0, 0, width, height)
@@ -93,6 +97,7 @@ Item {
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             ctx.lineWidth = 3;
+            ctx.lineJoin = root.labelOutlineJoin;
             for (const region of root.source.oblasts.regions) {
                 if (region.key === "м. київ" || region.key === "севастополь") continue;
                 const x = ox + (region.center[0] - b[0]) * scale;
