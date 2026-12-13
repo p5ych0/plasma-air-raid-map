@@ -222,7 +222,7 @@ provider controls the availability and the accuracy of the data.
 - GNOME: [gnome-air-raid-map](https://github.com/p5ych0/gnome-air-raid-map),
   a wallpaper updater with a systemd user timer.
 - Hyprland, Sway, and niri: [wayland-air-raid-map](https://github.com/p5ych0/wayland-air-raid-map),
-  a wallpaper updater with a systemd user timer and awww.
+  a wallpaper updater with a systemd user timer and awww (or hyprpaper on Hyprland).
 
 ## Credits and license
 
