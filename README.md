@@ -232,7 +232,7 @@ provider controls the availability and the accuracy of the data.
   The GNOME version, [p5ych0/gnome-air-raid-map](https://github.com/p5ych0/gnome-air-raid-map),
   ports them. The Hyprland, Sway, and niri version,
   [p5ych0/wayland-air-raid-map](https://github.com/p5ych0/wayland-air-raid-map),
-  copies the map code of the GNOME version 0.1.1.
+  copies the map code of the GNOME version 0.1.2.
 - Alert, threat, and map-boundary data: [NEPTUN](https://neptun.in.ua/),
   under its provider terms.
 - This project: MIT license. See [LICENSE](LICENSE).
