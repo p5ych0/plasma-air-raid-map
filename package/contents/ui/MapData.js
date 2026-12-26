@@ -66,6 +66,18 @@ function prepareGeometry(collection) {
     return {regions: regions, keys: keys, bounds: bounds};
 }
 
+// Parliament renamed these raions in 2024. NEPTUN can send the new key of a raion while its
+// boundary files still have the old key.
+const RENAMED_RAIONS = {"шептицький": "червоноградський", "самарівський": "новомосковський",
+                        "берестинський": "красноградський", "сіверськодонецький": "сєвєродонецький"};
+
+function regionKey(kind, geometry, key) {
+    if (geometry.keys["@" + key]) return "@" + key;
+    if (kind === "raions" && Object.prototype.hasOwnProperty.call(RENAMED_RAIONS, key)
+        && geometry.keys["@" + RENAMED_RAIONS[key]]) return "@" + RENAMED_RAIONS[key];
+    throw new Error(`Alert region missing from map boundaries: ${kind} "${key.slice(0, 60)}"`);
+}
+
 function parseSnapshot(payload, oblasts, raions) {
     if (!payload || !Array.isArray(payload.raions) || !Array.isArray(payload.oblasts))
         throw new Error("Invalid alert response");
@@ -73,11 +85,10 @@ function parseSnapshot(payload, oblasts, raions) {
     for (const kind of ["raions", "oblasts"]) {
         const geometry = kind === "raions" ? raions : oblasts;
         for (const entry of payload[kind]) {
-            if (!entry || typeof entry.key !== "string" || !geometry.keys["@" + entry.key])
-                throw new Error("Alert region missing from map boundaries");
+            if (!entry || typeof entry.key !== "string") throw new Error("Invalid alert region");
             const level = entry.level === undefined ? "red" : entry.level;
             if (level !== "red" && level !== "yellow") throw new Error("Unknown alert level");
-            const key = "@" + entry.key;
+            const key = regionKey(kind, geometry, entry.key);
             if (!result[kind][key]) ++result.count;
             if (result[kind][key] !== "red") result[kind][key] = level;
         }
