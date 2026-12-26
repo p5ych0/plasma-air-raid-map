@@ -46,6 +46,23 @@ TestCase {
         verify(rejected);
     }
 
+    function test_renamedRaionUsesTheBoundaryWithItsOldName() {
+        const raions = geometry("червоноградський"), oblasts = geometry("test");
+        // Both names in one response are one raion, and red wins.
+        const alerts = Data.parseSnapshot({raions: [{key: "шептицький"}, {key: "червоноградський", level: "yellow"}],
+                                           oblasts: []}, oblasts, raions);
+        compare(alerts.raions["@червоноградський"], "red");
+        compare(alerts.count, 1);
+        // New boundary files have the new name.
+        const renamed = Data.parseSnapshot({raions: [{key: "шептицький"}], oblasts: []}, oblasts, geometry("шептицький"));
+        compare(renamed.raions["@шептицький"], "red");
+        // The name is not one of an oblast.
+        let rejected = false;
+        try { Data.parseSnapshot({raions: [], oblasts: [{key: "шептицький"}]}, raions, raions); }
+        catch (e) { rejected = true; }
+        verify(rejected);
+    }
+
     function test_staleDataIsNeverPresentedAsCurrent() {
         verify(Data.isStale(0, 100000, false));
         verify(!Data.isStale(1000, 30000, false));
